@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MY LOOK TAG</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+  :root {
+    --ink: #201E1A;
+    --paper: #F2EEE4;
+    --card: #FFFFFF;
+    --kraft: #B8935A;
+    --kraft-light: #E4D2AC;
+    --flash: #D7263D;
+    --muted: #8A8477;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--paper);
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--ink);
+  }
+
+  .font-display {
+    font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .card-top {
+    background: var(--card);
+    border-radius: 24px 24px 0 0;
+    padding: 28px 24px 22px;
+  }
+
+  .card-bottom {
+    background: var(--card);
+    border-radius: 0 0 24px 24px;
+    padding: 22px 24px 28px;
+  }
+
+  .card-mid {
+    background: var(--card);
+    padding: 22px 24px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--kraft);
+    margin: 0;
+  }
+
+  .title {
+    font-size: 30px;
+    margin: 4px 0 0;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+
+  .notch-row {
+    position: relative;
+    height: 0;
+    border-top: 2px dashed var(--kraft-light);
+    background: var(--card);
+  }
+  .notch-row::before,
+  .notch-row::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: var(--paper);
+  }
+  .notch-row::before { left: -10px; }
+  .notch-row::after { right: -10px; }
+
+  .perf-line {
+    border-top: 2px dashed var(--kraft-light);
+    margin: 20px 0;
+  }
+
+  section + .perf-line { margin-top: 22px; }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .section-label .idx {
+    font-size: 14px;
+    color: var(--kraft);
+  }
+  .section-label .name {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .section-label .hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .upload-box {
+    width: 100%;
+    border: 2px dashed var(--kraft);
+    background: #FBF8F1;
+    border-radius: 16px;
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--kraft);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .upload-box svg { width: 28px; height: 28px; }
+
+  .preview-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    display: none;
+  }
+  .preview-wrap img {
+    width: 100%;
+    height: 224px;
+    object-fit: cover;
+    display: block;
+  }
+  .reupload-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(32,30,26,0.85);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .chip {
+    border: 2px solid var(--kraft-light);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 9999px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip.selected {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--card);
+  }
+  .chip svg { width: 14px; height: 14px; display: none; }
+  .chip.selected svg { display: inline-block; }
+
+  .tpo-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    background: none;
+    border: none;
+    border-top: 2px dashed var(--kraft-light);
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .tpo-row:first-child { border-top: none; }
+  .tpo-row .label { font-size: 14px; font-weight: 500; }
+  .radio-outer {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    border: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .radio-inner {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: var(--flash);
+    transform: scale(0);
+    transition: transform 0.15s ease;
+  }
+  .radio-inner.on { transform: scale(1); }
+
+  .cta-btn {
+    width: 100%;
+    border: none;
+    border-radius: 9999px;
+    padding: 16px 0;
+    font-size: 18px;
+    font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+    letter-spacing: 0.04em;
+    background: var(--ink);
+    color: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .cta-btn:active:not(:disabled) { transform: scale(0.98); }
+  .cta-btn:disabled {
+    background: #C9C4B8;
+    color: var(--paper);
+    cursor: not-allowed;
+  }
+
+  .cta-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 12px 0 0;
+  }
+
+  input[type="file"] { display: none; }
+
+  .hidden { display: none !important; }
+
+  .result-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .result-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 2px solid var(--kraft-light);
+    flex-shrink: 0;
+  }
+  .result-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .result-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    border: 2px solid var(--kraft-light);
+    color: var(--kraft);
+  }
+
+  .spinner {
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    border: 3px solid var(--kraft-light);
+    border-top-color: var(--flash);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .loading-block, .error-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 48px 0;
+    text-align: center;
+  }
+  .loading-block p, .error-block p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .result-item {
+    padding: 14px 0;
+    border-top: 2px dashed var(--kraft-light);
+  }
+  .result-item:first-child { border-top: none; padding-top: 0; }
+  .result-item .cat {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--kraft);
+  }
+  .result-item .item-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 3px 0 2px;
+  }
+  .result-item .item-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .tip-box {
+    margin-top: 18px;
+    background: #FBF8F1;
+    border-left: 3px solid var(--flash);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .tip-box .tip-label {
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--flash);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .retry-btn {
+    border: 2px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 9999px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .back-link {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="formView">
+
+  <div class="card-top">
+    <p class="eyebrow">STYLE ORDER FORM</p>
+    <h1 class="font-display title">MY LOOK TAG</h1>
+    <p class="subtitle">사진과 취향을 알려주시면 오늘의 코디를 완성해드려요</p>
+  </div>
+
+  <div class="notch-row"></div>
+
+  <div class="card-mid">
+
+    <!-- 01 사진 업로드 -->
+    <section>
+      <div class="section-label">
+        <span class="font-display idx">LOOK 01</span>
+        <span class="name">내 사진 업로드</span>
+      </div>
+
+      <input type="file" id="photoInput" accept="image/*" />
+
+      <button type="button" class="upload-box" id="uploadBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>탭해서 사진 선택</span>
+      </button>
+
+      <div class="preview-wrap" id="previewWrap">
+        <img id="previewImg" alt="업로드한 사진 미리보기" />
+        <button type="button" class="reupload-btn" id="reuploadBtn">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          다시 선택
+        </button>
+      </div>
+    </section>
+
+    <div class="perf-line"></div>
+
+    <!-- 02 스타일 선택 -->
+    <section>
+      <div class="section-label">
+        <span class="font-display idx">LOOK 02</span>
+        <span class="name">스타일 선택</span>
+        <span class="hint">(중복 가능)</span>
+      </div>
+      <div class="chip-row" id="chipRow">
+        <button type="button" class="chip" data-style="미니멀"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>미니멀</button>
+        <button type="button" class="chip" data-style="스트릿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>스트릿</button>
+        <button type="button" class="chip" data-style="캐주얼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>캐주얼</button>
+        <button type="button" class="chip" data-style="페미닌"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>페미닌</button>
+        <button type="button" class="chip" data-style="빈티지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>빈티지</button>
+        <button type="button" class="chip" data-style="스포티"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>스포티</button>
+      </div>
+    </section>
+
+    <div class="perf-line"></div>
+
+    <!-- 03 TPO 선택 -->
+    <section>
+      <div class="section-label">
+        <span class="font-display idx">LOOK 03</span>
+        <span class="name">TPO 선택</span>
+      </div>
+      <div id="tpoRow">
+        <button type="button" class="tpo-row" data-tpo="daily">
+          <span class="label">일상</span>
+          <span class="radio-outer"><span class="radio-inner"></span></span>
+        </button>
+        <button type="button" class="tpo-row" data-tpo="meeting">
+          <span class="label">소개팅</span>
+          <span class="radio-outer"><span class="radio-inner"></span></span>
+        </button>
+        <button type="button" class="tpo-row" data-tpo="date">
+          <span class="label">데이트</span>
+          <span class="radio-outer"><span class="radio-inner"></span></span>
+        </button>
+        <button type="button" class="tpo-row" data-tpo="special">
+          <span class="label">특별한 날</span>
+          <span class="radio-outer"><span class="radio-inner"></span></span>
+        </button>
+        <button type="button" class="tpo-row" data-tpo="formal">
+          <span class="label">공식적인 자리</span>
+          <span class="radio-outer"><span class="radio-inner"></span></span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="notch-row"></div>
+
+  <div class="card-bottom">
+    <button type="button" class="cta-btn" id="ctaBtn" disabled>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+      코디받기
+    </button>
+    <p class="cta-hint">사진, 스타일, TPO를 모두 선택하면 추천을 받을 수 있어요</p>
+  </div>
+
+</div>
+
+<div class="wrap hidden" id="resultView">
+
+  <div class="card-top">
+    <p class="eyebrow">AI RECOMMENDATION</p>
+    <div class="result-header" style="margin-top: 8px;">
+      <img id="resultAvatar" class="result-avatar" alt="업로드한 사진" />
+      <div>
+        <h1 class="font-display" style="font-size: 22px; margin: 0;" id="resultTitle">코디 분석 결과</h1>
+        <div class="result-tags" id="resultTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notch-row"></div>
+
+  <div class="card-mid">
+    <div class="loading-block" id="resultLoading">
+      <div class="spinner"></div>
+      <p><strong style="color: var(--ink);">AI가 스타일을 분석하고 있어요</strong><br />잠시만 기다려주세요</p>
+    </div>
+
+    <div class="error-block hidden" id="resultError">
+      <p>코디를 불러오지 못했어요.<br />잠시 후 다시 시도해주세요.</p>
+      <button type="button" class="retry-btn" id="retryBtn">다시 시도</button>
+    </div>
+
+    <div class="hidden" id="resultBody">
+      <div id="resultItems"></div>
+      <div class="tip-box" id="resultTip"></div>
+    </div>
+  </div>
+
+  <div class="notch-row"></div>
+
+  <div class="card-bottom">
+    <button type="button" class="cta-btn" id="backBtn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      다시 코디받기
+    </button>
+  </div>
+
+</div>
+
+<script>
+  const state = {
+    photo: null,
+    styles: new Set(),
+    tpo: null,
+  };
+
+  const photoInput = document.getElementById('photoInput');
+  const uploadBox = document.getElementById('uploadBox');
+  const previewWrap = document.getElementById('previewWrap');
+  const previewImg = document.getElementById('previewImg');
+  const reuploadBtn = document.getElementById('reuploadBtn');
+  const chipRow = document.getElementById('chipRow');
+  const tpoRow = document.getElementById('tpoRow');
+  const ctaBtn = document.getElementById('ctaBtn');
+
+  function updateCta() {
+    const ready = state.photo && state.styles.size > 0 && state.tpo;
+    ctaBtn.disabled = !ready;
+  }
+
+  uploadBox.addEventListener('click', () => photoInput.click());
+  reuploadBtn.addEventListener('click', () => photoInput.click());
+
+  photoInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.photo = reader.result;
+      previewImg.src = state.photo;
+      uploadBox.style.display = 'none';
+      previewWrap.style.display = 'block';
+      updateCta();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  chipRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    const style = btn.dataset.style;
+    if (state.styles.has(style)) {
+      state.styles.delete(style);
+      btn.classList.remove('selected');
+    } else {
+      state.styles.add(style);
+      btn.classList.add('selected');
+    }
+    updateCta();
+  });
+
+  tpoRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('.tpo-row');
+    if (!btn) return;
+    state.tpo = btn.dataset.tpo;
+    document.querySelectorAll('.radio-inner').forEach((el) => el.classList.remove('on'));
+    btn.querySelector('.radio-inner').classList.add('on');
+    updateCta();
+  });
+
+  const TPO_LABELS = {
+    daily: '일상',
+    meeting: '소개팅',
+    date: '데이트',
+    special: '특별한 날',
+    formal: '공식적인 자리',
+  };
+
+  const formView = document.getElementById('formView');
+  const resultView = document.getElementById('resultView');
+  const resultLoading = document.getElementById('resultLoading');
+  const resultError = document.getElementById('resultError');
+  const resultBody = document.getElementById('resultBody');
+  const resultAvatar = document.getElementById('resultAvatar');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultTags = document.getElementById('resultTags');
+  const resultItems = document.getElementById('resultItems');
+  const resultTip = document.getElementById('resultTip');
+  const retryBtn = document.getElementById('retryBtn');
+  const backBtn = document.getElementById('backBtn');
+
+  function showLoading() {
+    resultLoading.classList.remove('hidden');
+    resultError.classList.add('hidden');
+    resultBody.classList.add('hidden');
+  }
+
+  function showError() {
+    resultLoading.classList.add('hidden');
+    resultError.classList.remove('hidden');
+    resultBody.classList.add('hidden');
+  }
+
+  function showBody() {
+    resultLoading.classList.add('hidden');
+    resultError.classList.add('hidden');
+    resultBody.classList.remove('hidden');
+  }
+
+  function renderResult(data) {
+    resultTitle.textContent = data.title || '코디 분석 결과';
+
+    resultTags.innerHTML = '';
+    Array.from(state.styles).concat(TPO_LABELS[state.tpo]).forEach((t) => {
+      const span = document.createElement('span');
+      span.className = 'result-tag';
+      span.textContent = t;
+      resultTags.appendChild(span);
+    });
+
+    resultItems.innerHTML = '';
+    (data.items || []).forEach((item) => {
+      const div = document.createElement('div');
+      div.className = 'result-item';
+      div.innerHTML =
+        '<span class="cat">' + escapeHtml(item.category || '') + '</span>' +
+        '<p class="item-name">' + escapeHtml(item.name || '') + '</p>' +
+        '<p class="item-desc">' + escapeHtml(item.desc || '') + '</p>';
+      resultItems.appendChild(div);
+    });
+
+    resultTip.innerHTML =
+      '<span class="tip-label">스타일링 팁</span>' + escapeHtml(data.tip || '');
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function requestRecommendation() {
+    showLoading();
+
+    try {
+      const match = state.photo.match(/^data:(image\/[a-zA-Z]+);base64,(.+)$/);
+      if (!match) throw new Error('이미지 형식을 읽을 수 없습니다.');
+      const mediaType = match[1];
+      const base64Data = match[2];
+
+      const styleList = Array.from(state.styles).join(', ');
+      const tpoLabel = TPO_LABELS[state.tpo];
+
+      // API 키는 서버(.env)에만 저장되어 있고, 브라우저는 우리 서버의
+      // /api/recommend 엔드포인트만 호출합니다. 실제 Anthropic API 호출과
+      // 프롬프트 구성은 server/server.js에서 처리됩니다.
+      const response = await fetch('/api/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mediaType, base64Data, styleList, tpoLabel }),
+      });
+
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => ({}));
+        throw new Error(errBody.error || '서버 요청에 실패했습니다.');
+      }
+
+      const parsed = await response.json();
+
+      renderResult(parsed);
+      showBody();
+    } catch (err) {
+      console.error('추천 생성 오류:', err);
+      showError();
+    }
+  }
+
+  ctaBtn.addEventListener('click', () => {
+    if (ctaBtn.disabled) return;
+    resultAvatar.src = state.photo;
+    formView.classList.add('hidden');
+    resultView.classList.remove('hidden');
+    requestRecommendation();
+  });
+
+  retryBtn.addEventListener('click', requestRecommendation);
+
+  backBtn.addEventListener('click', () => {
+    resultView.classList.add('hidden');
+    formView.classList.remove('hidden');
+  });
+</script>
+
+</body>
+</html>
